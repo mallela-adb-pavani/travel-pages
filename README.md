@@ -32,8 +32,8 @@ preview, and publish CMS content.
 
 ## Authorable fields
 
-- **Hero:** image, alternative text, eyebrow, heading, supporting copy, primary
-  CTA label/link, and optional secondary CTA label/link.
+- **Hero:** image, alternative text, eyebrow, heading, supporting copy, and
+  primary CTA label/link.
 - **Cards:** image, alternative text, category/region, destination title,
   description, and destination link label/URL.
 - **Columns:** image and story content are editable as standard EDS column

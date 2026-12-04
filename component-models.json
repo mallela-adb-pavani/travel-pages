@@ -283,17 +283,6 @@
         "valueType": "string",
         "name": "primaryCtaText",
         "label": "Primary CTA label"
-      },
-      {
-        "component": "aem-content",
-        "name": "secondaryCta",
-        "label": "Secondary CTA link"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "secondaryCtaText",
-        "label": "Secondary CTA label"
       }
     ]
   }
