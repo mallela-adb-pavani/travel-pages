@@ -43,11 +43,40 @@
           "multi": false
         },
         {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Image alternative text"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_eyebrow",
+          "label": "Category or region"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_title",
+          "label": "Destination"
+        },
+        {
           "component": "richtext",
-          "name": "text",
+          "name": "content_description",
           "value": "",
-          "label": "Text",
+          "label": "Description",
           "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "link",
+          "label": "Destination link URL"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "linkText",
+          "label": "Destination link label"
         }
       ]
     }

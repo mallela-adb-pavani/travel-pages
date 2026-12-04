@@ -33,6 +33,26 @@
             {
               "name": "Highlight",
               "value": "highlight"
+            },
+            {
+              "name": "Trip Bar",
+              "value": "trip-bar"
+            },
+            {
+              "name": "Hot Deals",
+              "value": "hot-deals"
+            },
+            {
+              "name": "Top Destinations",
+              "value": "top-destinations"
+            },
+            {
+              "name": "Why Travel",
+              "value": "why-travel"
+            },
+            {
+              "name": "Newsletter Banner",
+              "value": "newsletter-banner"
             }
           ]
         }

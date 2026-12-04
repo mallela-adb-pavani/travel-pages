@@ -12,12 +12,19 @@
 
 :root {
   /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --background-color: #fff;
+  --light-color: #f3edff;
+  --dark-color: #4c1d95;
+  --text-color: #1a103c;
+  --link-color: #6c2bd9;
+  --link-hover-color: #4c1d95;
+  --primary-purple: #6c2bd9;
+  --dark-purple: #4c1d95;
+  --soft-purple-tint: #f3edff;
+  --accent-amber: #f59e0b;
+  --primary-ink: #1a103c;
+  --muted-text: #5b5470;
+  --header-border: #ece8f5;
 
   /* fonts */
   --body-font-family: roboto, roboto-fallback, sans-serif;
@@ -322,4 +329,147 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+main > .section > div > h2 {
+  color: var(--primary-ink);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+main > .section > div > h2 + p {
+  color: var(--muted-text);
+  text-align: center;
+}
+
+main .section.why-travel > div {
+  box-sizing: border-box;
+  max-width: 1200px;
+  padding: 48px 32px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgb(46 26 94 / 88%), rgb(108 43 217 / 82%));
+  color: var(--background-color);
+}
+
+main .section.why-travel h2 {
+  color: var(--background-color);
+}
+
+main .section.newsletter-banner > div {
+  box-sizing: border-box;
+  max-width: 1200px;
+  padding: 36px 40px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%);
+  color: var(--background-color);
+}
+
+main .section.newsletter-banner h2,
+main .section.newsletter-banner > div > p {
+  color: var(--background-color);
+}
+
+main .section.newsletter-banner .columns > div {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+main .section.newsletter-banner .columns > div > div:last-child p {
+  flex: 1;
+  margin: 0;
+}
+
+main .section.newsletter-banner .columns > div > div:last-child .button-container {
+  margin: 0;
+}
+
+main .section.trip-bar {
+  position: relative;
+  z-index: 10;
+  margin-top: -54px;
+  padding: 0 24px;
+}
+
+main .section.trip-bar .columns > div {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 28px;
+  background: var(--background-color);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgb(26 16 60 / 14%);
+}
+
+main .section.trip-bar .columns > div > div:nth-child(-n+4) {
+  border-right: 1px solid var(--header-border);
+  padding-right: 16px;
+}
+
+main .section.trip-bar .button-container a.button,
+main .section.trip-bar .button-container button {
+  border: 0;
+  background: var(--primary-purple);
+  color: var(--background-color);
+  border-radius: 10px;
+  padding: 14px 28px;
+  margin: 0;
+  font-weight: 700;
+}
+
+main .section.newsletter-banner .columns > div > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 20px;
+  border-radius: 999px;
+  background: var(--background-color);
+  color: var(--muted-text);
+}
+
+main .section.newsletter-banner .columns > div > div:last-child input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline-color: var(--primary-purple);
+  background: transparent;
+  color: var(--primary-ink);
+}
+
+main .section.newsletter-banner .columns > div > div:last-child input::placeholder {
+  color: var(--muted-text);
+  opacity: 1;
+}
+
+main .section.newsletter-banner .columns > div > div:last-child .button,
+main .section.newsletter-banner .columns > div > div:last-child button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dark-purple);
+  color: var(--background-color);
+  font-weight: 700;
+}
+
+@media (width <= 900px) {
+  main .section.newsletter-banner > div {
+    padding: 32px 24px;
+  }
+
+  main .section.newsletter-banner .columns > div {
+    grid-template-columns: 1fr;
+  }
+
+  main .section.trip-bar .columns > div {
+    grid-template-columns: 1fr;
+  }
+
+  main .section.trip-bar .columns > div > div:nth-child(-n+4) {
+    border-right: none;
+    border-bottom: 1px solid var(--header-border);
+    padding: 0 0 12px;
+  }
 }

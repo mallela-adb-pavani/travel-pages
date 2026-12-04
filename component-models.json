@@ -136,6 +136,26 @@
           {
             "name": "Highlight",
             "value": "highlight"
+          },
+          {
+            "name": "Trip Bar",
+            "value": "trip-bar"
+          },
+          {
+            "name": "Hot Deals",
+            "value": "hot-deals"
+          },
+          {
+            "name": "Top Destinations",
+            "value": "top-destinations"
+          },
+          {
+            "name": "Why Travel",
+            "value": "why-travel"
+          },
+          {
+            "name": "Newsletter Banner",
+            "value": "newsletter-banner"
           }
         ]
       }
@@ -152,11 +172,40 @@
         "multi": false
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Image alternative text"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_eyebrow",
+        "label": "Category or region"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_title",
+        "label": "Destination"
+      },
+      {
         "component": "richtext",
-        "name": "text",
+        "name": "content_description",
         "value": "",
-        "label": "Text",
+        "label": "Description",
         "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "link",
+        "label": "Destination link URL"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "label": "Destination link label"
       }
     ]
   },
@@ -203,15 +252,48 @@
         "component": "text",
         "valueType": "string",
         "name": "imageAlt",
-        "label": "Alt",
+        "label": "Background image alternative text",
         "value": ""
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_eyebrow",
+        "label": "Eyebrow"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_title",
+        "label": "Heading"
+      },
+      {
         "component": "richtext",
-        "name": "text",
-        "value": "",
-        "label": "Text",
-        "valueType": "string"
+        "valueType": "string",
+        "name": "content_description",
+        "label": "Supporting copy"
+      },
+      {
+        "component": "aem-content",
+        "name": "primaryCta",
+        "label": "Primary CTA link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "primaryCtaText",
+        "label": "Primary CTA label"
+      },
+      {
+        "component": "aem-content",
+        "name": "secondaryCta",
+        "label": "Secondary CTA link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "secondaryCtaText",
+        "label": "Secondary CTA label"
       }
     ]
   }

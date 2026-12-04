@@ -1,7 +1,7 @@
 {
   "definitions": [
     {
-      "title": "Hero",
+      "title": "Hero Banner",
       "id": "hero",
       "plugins": {
         "xwalk": {
@@ -31,15 +31,48 @@
           "component": "text",
           "valueType": "string",
           "name": "imageAlt",
-          "label": "Alt",
+          "label": "Background image alternative text",
           "value": ""
         },
         {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_title",
+          "label": "Heading"
+        },
+        {
           "component": "richtext",
-          "name": "text",
-          "value": "",
-          "label": "Text",
-          "valueType": "string"
+          "valueType": "string",
+          "name": "content_description",
+          "label": "Supporting copy"
+        },
+        {
+          "component": "aem-content",
+          "name": "primaryCta",
+          "label": "Primary CTA link"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "primaryCtaText",
+          "label": "Primary CTA label"
+        },
+        {
+          "component": "aem-content",
+          "name": "secondaryCta",
+          "label": "Secondary CTA link"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "secondaryCtaText",
+          "label": "Secondary CTA label"
         }
       ]
     }

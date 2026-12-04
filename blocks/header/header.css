@@ -2,8 +2,10 @@
 header .nav-wrapper {
   background-color: var(--background-color);
   width: 100%;
-  z-index: 2;
-  position: fixed;
+  z-index: 100;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid var(--header-border);
 }
 
 header nav {
@@ -19,6 +21,7 @@ header nav {
   height: var(--nav-height);
   padding: 0 24px;
   font-family: var(--body-font-family);
+  color: var(--primary-ink);
 }
 
 header nav[aria-expanded='true'] {
@@ -32,7 +35,7 @@ header nav[aria-expanded='true'] {
 
 @media (width >= 900px) {
   header .nav-wrapper {
-    position: relative;
+    position: sticky;
   }
 
   header nav {
@@ -269,4 +272,72 @@ header nav .nav-sections ul > li > ul > li {
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+}
+
+header nav .nav-brand {
+  font-size: var(--heading-font-size-s);
+  font-weight: 800;
+}
+
+header nav .nav-brand a:any-link {
+  color: var(--primary-purple);
+}
+
+header nav .nav-sections a:any-link {
+  color: var(--primary-ink);
+  transition: color 160ms ease;
+}
+
+header nav .nav-tools .default-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+header nav .nav-tools p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header nav .nav-tools a[href^='tel:'] {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: var(--soft-purple-tint);
+  color: var(--dark-purple);
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+}
+
+header nav .nav-tools a:not([href^='tel:']) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 9px 20px;
+  background: var(--primary-purple);
+  color: var(--background-color);
+  font-weight: 700;
+}
+
+header nav .nav-sections a:hover,
+header nav .nav-sections a:focus-visible,
+header nav .nav-sections li[aria-expanded='true'] > a {
+  color: var(--primary-purple);
+}
+
+header nav .nav-tools a:not([href^='tel:']):hover,
+header nav .nav-tools a:not([href^='tel:']):focus-visible {
+  background: var(--dark-purple);
+  color: var(--background-color);
+  text-decoration: none;
+}
+
+@media (width >= 900px) {
+  header nav .nav-sections .default-content-wrapper > ul {
+    justify-content: center;
+  }
 }
