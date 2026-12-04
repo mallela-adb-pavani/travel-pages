@@ -252,8 +252,15 @@
         "component": "text",
         "valueType": "string",
         "name": "imageAlt",
-        "label": "Background image alternative text",
+        "label": "Alt",
         "value": ""
+      },
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Text",
+        "valueType": "string"
       },
       {
         "component": "text",
@@ -262,27 +269,10 @@
         "label": "Eyebrow"
       },
       {
-        "component": "text",
-        "valueType": "string",
-        "name": "content_title",
-        "label": "Heading"
-      },
-      {
         "component": "richtext",
         "valueType": "string",
         "name": "content_description",
-        "label": "Supporting copy"
-      },
-      {
-        "component": "aem-content",
-        "name": "primaryCta",
-        "label": "Primary CTA link"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "primaryCtaText",
-        "label": "Primary CTA label"
+        "label": "Description"
       }
     ]
   }

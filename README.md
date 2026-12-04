@@ -21,7 +21,7 @@ preview, and publish CMS content.
 | Location | Block | Purpose |
 | --- | --- | --- |
 | Header | Header and nav fragment | Brand, navigation links, utility action |
-| Main, first section | Hero | Destination image, eyebrow, heading, copy, CTAs |
+| Main, first section | Hero | Destination image and rich-text content |
 | Main | Trip bar | Static quick-trip visual |
 | Main | Columns | Destination story with landscape image and copy |
 | Main | Hot deals | Static package cards |
@@ -32,8 +32,8 @@ preview, and publish CMS content.
 
 ## Authorable fields
 
-- **Hero:** image, alternative text, eyebrow, heading, supporting copy, and
-  primary CTA label/link.
+- **Hero:** default image, alt text, and rich-text fields, with added eyebrow
+  and description fields.
 - **Cards:** image, alternative text, category/region, destination title,
   description, and destination link label/URL.
 - **Columns:** image and story content are editable as standard EDS column
