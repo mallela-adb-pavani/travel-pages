@@ -11,10 +11,12 @@ function getLink(field) {
 }
 
 export default function decorate(block) {
-  const row = block.firstElementChild;
-  if (!row) return;
-
-  const cells = [...row.children];
+  const topLevel = [...block.children];
+  if (!topLevel.length) return;
+  const row = topLevel.length === 1 && topLevel[0].children.length > 1
+    ? topLevel[0]
+    : null;
+  const cells = row ? [...row.children] : topLevel;
   const imageCell = cells.find((cell) => cell.querySelector('picture'));
   const picture = imageCell?.querySelector('picture');
   if (picture) {
@@ -23,13 +25,20 @@ export default function decorate(block) {
     imageCell.remove();
   }
 
-  row.classList.add('hero-content');
-  const contentCell = cells.find((cell) => cell.querySelector('[data-aue-prop="content_eyebrow"]'))
-    || row.lastElementChild;
+  const contentCells = cells.filter((cell) => cell !== imageCell);
+  const contentCell = contentCells.find((cell) => cell.querySelector('[data-aue-prop="content_eyebrow"]'))
+    || contentCells[contentCells.length - 1];
   if (!contentCell) return;
-  const introCell = cells.find((cell) => cell !== imageCell && cell !== contentCell);
+  const introCell = contentCells.find((cell) => cell !== contentCell);
   introCell?.classList.add('hero-intro');
   contentCell.classList.add('hero-details');
+
+  const content = document.createElement('div');
+  content.className = 'hero-content';
+  if (row) moveInstrumentation(row, content);
+  contentCells.forEach((cell) => content.append(cell));
+  if (row) row.replaceWith(content);
+  else block.append(content);
 
   const paragraphs = [...contentCell.querySelectorAll('p')];
   const eyebrow = findField(contentCell, 'content_eyebrow') || paragraphs[0];
