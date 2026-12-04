@@ -30,7 +30,7 @@ export default function decorate(block) {
   if (!row) return;
 
   const fields = [...row.children];
-  if (fields.length < 3) return;
+  if (fields.length < 2) return;
   const [imageField, contentField, primaryCtaField, secondaryCtaField] = fields;
   const hasGroupedContent = contentField.querySelector('[data-aue-prop="content_title"]')
     || contentField.children.length >= 2;
