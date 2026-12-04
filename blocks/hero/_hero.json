@@ -52,6 +52,28 @@
           "valueType": "string",
           "name": "content_description",
           "label": "Description"
+        },
+        {
+          "component": "aem-content",
+          "name": "content_primaryCta",
+          "label": "Primary button link"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_primaryCtaText",
+          "label": "Primary button text"
+        },
+        {
+          "component": "aem-content",
+          "name": "content_secondaryCta",
+          "label": "Secondary button link"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_secondaryCtaText",
+          "label": "Secondary button text"
         }
       ]
     }

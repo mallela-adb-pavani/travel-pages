@@ -32,8 +32,8 @@ preview, and publish CMS content.
 
 ## Authorable fields
 
-- **Hero:** default image, alt text, and rich-text fields, with added eyebrow
-  and description fields.
+- **Hero:** default image, alt text, and rich-text fields, with eyebrow,
+  description, and two optional button links.
 - **Cards:** image, alternative text, category/region, destination title,
   description, and destination link label/URL.
 - **Columns:** image and story content are editable as standard EDS column
