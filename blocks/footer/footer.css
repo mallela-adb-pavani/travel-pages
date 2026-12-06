@@ -30,7 +30,7 @@ footer .footer .columns > div > div {
   min-width: 0;
 }
 
-/* Force uniform single-line headings across all 4 columns */
+/* Keep footer headings aligned while allowing long labels to wrap. */
 footer .footer .columns h1,
 footer .footer .columns h2,
 footer .footer .columns h3,
@@ -43,7 +43,6 @@ footer .footer .columns h6 {
   line-height: 1.25;
   letter-spacing: -0.01em;
   color: #1a103c;
-  white-space: nowrap;
 }
 
 /* Brand highlight in Column 1 */
@@ -62,8 +61,8 @@ footer .footer .columns p {
 }
 
 /* Bullet-free vertical lists with consistent row spacing */
-footer .footer .columns ul,
-footer .footer ul {
+footer .footer ul,
+footer .footer .columns ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -72,8 +71,8 @@ footer .footer ul {
   gap: 10px;
 }
 
-footer .footer .columns li,
-footer .footer li {
+footer .footer li,
+footer .footer .columns li {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -96,32 +95,26 @@ footer .footer a:focus-visible {
 }
 
 /* Bottom Copyright & Legal Bar */
-footer .footer > div > .section:last-child {
+footer .footer > div > .section:last-child:not(.columns-container) {
   margin-top: 36px;
   padding-top: 20px;
   border-top: 1px solid #e8e2f2;
 }
 
-footer .footer > div > .section:last-child > div {
+footer .footer > div > .section:last-child:not(.columns-container) > div {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
-footer .footer > div > .section:last-child p {
+footer .footer > div > .section:last-child:not(.columns-container) p {
   margin: 0;
   font-size: 13px;
   color: #6f6885;
 }
 
 @media (width <= 900px) {
-  footer .footer .columns h2,
-  footer .footer .columns h3,
-  footer .footer .columns h4 {
-    white-space: normal;
-  }
-
   footer .footer .columns > div {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
@@ -134,7 +127,7 @@ footer .footer > div > .section:last-child p {
     gap: 24px;
   }
 
-  footer .footer > div > .section:last-child > div {
+  footer .footer > div > .section:last-child:not(.columns-container) > div {
     flex-direction: column;
     align-items: flex-start;
   }

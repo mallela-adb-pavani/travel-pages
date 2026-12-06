@@ -464,20 +464,20 @@ footer .footer a:focus-visible {
 }
 
 /* Bottom Copyright & Legal Bar */
-footer .footer > div > .section:last-child {
+footer .footer > div > .section:last-child:not(.columns-container) {
   margin-top: 36px;
   padding-top: 20px;
   border-top: 1px solid #e8e2f2;
 }
 
-footer .footer > div > .section:last-child > div {
+footer .footer > div > .section:last-child:not(.columns-container) > div {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
-footer .footer > div > .section:last-child p {
+footer .footer > div > .section:last-child:not(.columns-container) p {
   margin: 0;
   font-size: 13px;
   color: #6f6885;
@@ -496,7 +496,7 @@ footer .footer > div > .section:last-child p {
     gap: 24px;
   }
 
-  footer .footer > div > .section:last-child > div {
+  footer .footer > div > .section:last-child:not(.columns-container) > div {
     flex-direction: column;
     align-items: flex-start;
   }
