@@ -473,3 +473,32 @@ main .section.newsletter-banner .columns > div > div:last-child button {
     padding: 0 0 12px;
   }
 }
+/* Full-bleed Explore By Region banner using existing "Highlight" style */
+main .section.highlight {
+  background: linear-gradient(135deg, #6c2bd9 0%, #4c1d95 100%);
+  color: #ffffff;
+  padding: 56px 24px;
+  margin: 0;
+  text-align: center;
+}
+
+main .section.highlight > .default-content-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+main .section.highlight h2 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+main .section.highlight p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 15px;
+  line-height: 1.65;
+}

@@ -1,3 +1,4 @@
+/* Base Cards Grid */
 .cards > ul {
   list-style: none;
   margin: 0;
@@ -9,7 +10,7 @@
 
 .cards > ul > li {
   border: 1px solid #dadada;
-  background-color: var(--background-color);
+  background-color: var(--background-color, #ffffff);
 }
 
 .cards .cards-card-body {
@@ -21,7 +22,7 @@
 }
 
 .cards .cards-card-eyebrow {
-  font-size: var(--body-font-size-xs);
+  font-size: var(--body-font-size-xs, 12px);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -33,6 +34,88 @@
   object-fit: cover;
 }
 
+/* =========================================================
+   DEFAULT CARDS (Sections without hot-deals, top-destinations, why-travel)
+   ========================================================= */
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul > li {
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgb(26 16 60 / 10%);
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-image {
+  overflow: hidden;
+  line-height: 0;
+}
+
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-image picture,
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-image img {
+  display: block;
+  width: 100%;
+}
+
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-image img {
+  aspect-ratio: 1.6 / 1;
+  object-fit: cover;
+}
+
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-body {
+  margin: 0;
+  padding: 18px 20px 22px;
+  background: #ffffff;
+}
+
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-eyebrow {
+  display: inline-flex;
+  margin: 0 0 12px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #f3edff;
+  color: #6c2bd9;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-body h3,
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-title {
+  margin: 0 0 10px;
+  color: #1a103c;
+  font-size: var(--heading-font-size-s, 20px);
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-description,
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-description p {
+  color: #5b5470;
+  font-size: var(--body-font-size-s, 14px);
+  line-height: 1.55;
+}
+
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-body a.cards-card-link {
+  color: #6c2bd9;
+  font-weight: 700;
+}
+
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul > li:hover,
+main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul > li:focus-within {
+  box-shadow: 0 16px 36px rgb(26 16 60 / 16%);
+  transform: translateY(-3px);
+}
+
+/* =========================================================
+   HOT DEALS — 4-Card Overlay Row
+   ========================================================= */
 main .section.hot-deals .cards > ul {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
@@ -40,38 +123,47 @@ main .section.hot-deals .cards > ul {
 
 main .section.hot-deals .cards > ul > li {
   position: relative;
-  min-height: 0;
+  min-height: 350px;
   aspect-ratio: 0.9 / 1;
   overflow: hidden;
   border: 0;
-  border-radius: 12px;
+  border-radius: 16px;
   background: #1a103c;
-  color: #fff;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgb(26 16 60 / 14%);
 }
 
+/* Wishlist heart icon top-right */
 main .section.hot-deals .cards > ul > li::before {
   position: absolute;
   z-index: 3;
-  top: 12px;
-  right: 12px;
+  top: 14px;
+  right: 14px;
   display: grid;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: #fff;
-  color: #a21caf;
+  background: #ffffff;
+  color: #7c3aed;
   content: '\2665';
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1;
   place-items: center;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 18%);
 }
 
+/* Dark bottom gradient scrim */
 main .section.hot-deals .cards > ul > li::after,
 main .section.top-destinations .cards > ul > li::after {
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(180deg, rgb(16 10 38 / 10%), rgb(16 10 38 / 90%));
+  background: linear-gradient(
+    180deg,
+    rgb(16 10 38 / 8%) 28%,
+    rgb(45 16 84 / 88%) 75%,
+    rgb(26 16 60 / 95%) 100%
+  );
   content: '';
   pointer-events: none;
 }
@@ -100,63 +192,196 @@ main .section.top-destinations .cards > ul > li img {
 }
 
 main .section.hot-deals .cards-card-body {
-  position: absolute;
+  position: relative;
   z-index: 2;
   inset: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   box-sizing: border-box;
   margin: 0;
-  padding: 16px;
-  color: #fff;
+  padding: 18px;
+  color: #ffffff;
 }
 
+/* Discount pill badge top-left */
 main .section.hot-deals .cards-card-body .cards-card-eyebrow {
   position: absolute;
-  top: 12px;
-  left: 12px;
+  top: 14px;
+  left: 14px;
   margin: 0;
-  border-radius: 6px;
-  padding: 3px 8px;
+  border-radius: 999px;
+  padding: 4px 11px;
   background: #e11d48;
-  color: #fff;
+  color: #ffffff;
   font-size: 12px;
-  letter-spacing: 0;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 main .section.hot-deals .cards-card-body h3,
+main .section.hot-deals .cards-card-title,
 main .section.hot-deals .cards-card-body p {
-  color: #fff;
+  color: #ffffff;
 }
 
-main .section.hot-deals .cards-card-body h3 {
-  margin: 0 0 4px;
-  font-size: var(--heading-font-size-xs);
+main .section.hot-deals .cards-card-body h3,
+main .section.hot-deals .cards-card-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
-main .section.hot-deals .cards-card-body .cards-card-description {
-  margin: 0 0 10px;
-  font-size: var(--body-font-size-xs);
-  line-height: 1.4;
+main .section.hot-deals .cards-card-body .cards-card-description,
+main .section.hot-deals .cards-card-body .cards-card-description p {
+  margin: 0 0 12px;
+  color: rgb(255 255 255 / 90%);
+  font-size: 12.5px;
+  line-height: 1.45;
 }
 
 main .section.hot-deals .cards-card-body a.button,
 main .section.hot-deals .cards-card-body button.button,
-main .section.hot-deals .cards-card-body a.cards-card-link {
+main .section.hot-deals .cards-card-body a.cards-card-link,
+main .section.hot-deals .cards-card-body .button-container a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   width: 100%;
   border: 0;
-  border-radius: 8px;
-  background: #fff;
-  color: #6c2bd9;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #4c1d95;
   padding: 10px 16px;
+  font-size: 13px;
   font-weight: 700;
+  text-decoration: none;
+  margin: 0;
+}
+
+main .section.hot-deals .cards-card-body a.cards-card-link:hover,
+main .section.hot-deals .cards-card-body a.cards-card-link:focus-visible,
+main .section.hot-deals .cards-card-body .button-container a:hover {
+  background: #f3edff;
+  color: #4c1d95;
+}
+
+/* =========================================================
+   TOP DESTINATION — 7-Card Asymmetrical Grid
+   ========================================================= */
+main .section.top-destinations > div > .button-container {
+  text-align: center;
+  margin-top: 24px;
+}
+
+main .section.top-destinations > div > .button-container a.button {
+  border: 0;
+  border-radius: 999px;
+  background: #6c2bd9;
+  color: #ffffff;
+  padding: 12px 28px;
+  font-weight: 700;
+}
+
+main .section.top-destinations .cards > ul {
+  grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 230px);
+  gap: 20px;
+}
+
+main .section.top-destinations .cards > ul > li {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: #1a103c;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgb(26 16 60 / 12%);
+}
+
+/* Tall left featured card spanning 2 rows */
+main .section.top-destinations .cards > ul > li:first-child {
+  grid-row: 1 / span 2;
+}
+
+main .section.top-destinations .cards-card-body {
+  position: relative;
+  z-index: 2;
+  inset: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 20px;
+  color: #ffffff;
+}
+
+main .section.top-destinations .cards-card-body .cards-card-eyebrow {
+  background: transparent;
+  padding: 0;
+  margin: 0 0 2px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+main .section.top-destinations .cards-card-body h3,
+main .section.top-destinations .cards-card-title,
+main .section.top-destinations .cards-card-body p {
+  color: #ffffff;
+  margin: 0;
+}
+
+main .section.top-destinations .cards-card-body h3,
+main .section.top-destinations .cards-card-title {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+main .section.top-destinations .cards > ul > li:first-child .cards-card-body {
+  align-items: center;
+  text-align: center;
+  padding: 28px 22px;
+}
+
+main .section.top-destinations .cards > ul > li:first-child .cards-card-description,
+main .section.top-destinations .cards > ul > li:first-child .cards-card-description p {
+  margin: 10px 0 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 90%);
+}
+
+main .section.top-destinations .cards > ul > li:first-child .cards-card-body a.button,
+main .section.top-destinations .cards > ul > li:first-child .cards-card-body a.cards-card-link,
+main .section.top-destinations .cards > ul > li:first-child .cards-card-body .button-container a {
+  display: inline-block;
+  border: 1.5px solid #ffffff;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  padding: 8px 22px;
+  font-size: 13px;
+  font-weight: 600;
   text-decoration: none;
 }
 
+main .section.top-destinations .cards > ul > li:not(:first-child) .cards-card-body .cards-card-description,
+main .section.top-destinations .cards > ul > li:not(:first-child) .cards-card-body .button-container,
+main .section.top-destinations .cards > ul > li:not(:first-child) .cards-card-body a.cards-card-link {
+  display: none;
+}
+
+/* =========================================================
+   WHY TRAVEL WITH US — 4-Card Row
+   ========================================================= */
 main .section.why-travel .cards > ul {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
@@ -174,94 +399,26 @@ main .section.why-travel .cards-card-body {
   margin: 0;
 }
 
-main .section.why-travel .cards-card-body h3 {
+main .section.why-travel .cards-card-body h3,
+main .section.why-travel .cards-card-title {
   color: #1a103c;
+  margin: 0 0 6px;
 }
 
-main .section.why-travel .cards-card-body p {
+main .section.why-travel .cards-card-body p,
+main .section.why-travel .cards-card-description {
   color: #5b5470;
-}
-
-main .section.top-destinations > div > .button-container {
-  text-align: center;
-}
-
-main .section.top-destinations > div > .button-container a.button {
-  border: 0;
-  border-radius: 999px;
-  background: #6c2bd9;
-  color: #fff;
-  font-weight: 700;
-}
-
-main .section.top-destinations .cards > ul {
-  grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, 230px);
-  gap: 20px;
-}
-
-main .section.top-destinations .cards > ul > li {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 16px;
-  background: #1a103c;
-  color: #fff;
-}
-
-main .section.top-destinations .cards > ul > li:first-child {
-  grid-row: 1 / span 2;
-}
-
-main .section.top-destinations .cards-card-body {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  margin: 0;
-  padding: 20px;
-  color: #fff;
-}
-
-main .section.top-destinations .cards-card-body h3,
-main .section.top-destinations .cards-card-body p {
-  color: #fff;
-}
-
-main .section.top-destinations .cards-card-body a.cards-card-link {
-  color: #fff;
-  font-weight: 700;
-}
-
-main .section.hot-deals .cards-card-body a.cards-card-link:hover,
-main .section.hot-deals .cards-card-body a.cards-card-link:focus-visible {
-  background: #f3edff;
-  color: #4c1d95;
-}
-
-main .section.top-destinations .cards > ul > li:first-child .cards-card-body {
-  text-align: center;
-}
-
-main .section.top-destinations .cards > ul > li:first-child .cards-card-body a.button,
-main .section.top-destinations .cards > ul > li:first-child .cards-card-body a.cards-card-link {
-  border-color: #fff;
-  border-radius: 999px;
-  background: transparent;
-  color: #fff;
-}
-
-main .section.top-destinations .cards > ul > li:not(:first-child) .cards-card-body p {
   margin: 0;
 }
 
-main .section.top-destinations .cards > ul > li:not(:first-child) .cards-card-body .button-container {
-  display: none;
-}
-
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
 @media (width <= 900px) {
+  main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   main .section.hot-deals .cards > ul,
   main .section.top-destinations .cards > ul,
   main .section.why-travel .cards > ul {
@@ -283,5 +440,18 @@ main .section.top-destinations .cards > ul > li:not(:first-child) .cards-card-bo
 
   main .section.top-destinations .cards > ul > li:first-child {
     grid-row: auto;
+    min-height: 360px;
+  }
+}
+
+@media (width <= 600px) {
+  main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul > li {
+    transition: none;
   }
 }

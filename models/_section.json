@@ -53,7 +53,15 @@
             {
               "name": "Newsletter Banner",
               "value": "newsletter-banner"
-            }
+            },
+            {
+  "name": "Region Banner",
+  "value": "region-banner"
+},
+{
+  "name": "Featured Spotlight",
+  "value": "featured-spotlight"
+}
           ]
         }
       ]
