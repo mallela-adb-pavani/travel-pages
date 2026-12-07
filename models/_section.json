@@ -35,10 +35,6 @@
               "value": "highlight"
             },
             {
-              "name": "Trip Bar",
-              "value": "trip-bar"
-            },
-            {
               "name": "Hot Deals",
               "value": "hot-deals"
             },
@@ -47,21 +43,9 @@
               "value": "top-destinations"
             },
             {
-              "name": "Why Travel",
-              "value": "why-travel"
-            },
-            {
-              "name": "Newsletter Banner",
-              "value": "newsletter-banner"
-            },
-            {
-  "name": "Region Banner",
-  "value": "region-banner"
-},
-{
-  "name": "Featured Spotlight",
-  "value": "featured-spotlight"
-}
+              "name": "Featured Spotlight",
+              "value": "featured-spotlight"
+            }
           ]
         }
       ]
