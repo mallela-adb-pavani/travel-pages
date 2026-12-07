@@ -35,14 +35,14 @@
 }
 
 /* =========================================================
-   DEFAULT CARDS (Sections without hot-deals, top-destinations, why-travel)
+   DEFAULT CARDS (Sections without hot-deals or top-destinations)
    ========================================================= */
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul {
+main .section:not(.hot-deals, .top-destinations) .cards > ul {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul > li {
+main .section:not(.hot-deals, .top-destinations) .cards > ul > li {
   overflow: hidden;
   border: 0;
   border-radius: 14px;
@@ -51,29 +51,29 @@ main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul > li {
   transition: box-shadow 160ms ease, transform 160ms ease;
 }
 
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-image {
+main .section:not(.hot-deals, .top-destinations) .cards-card-image {
   overflow: hidden;
   line-height: 0;
 }
 
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-image picture,
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-image img {
+main .section:not(.hot-deals, .top-destinations) .cards-card-image picture,
+main .section:not(.hot-deals, .top-destinations) .cards-card-image img {
   display: block;
   width: 100%;
 }
 
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-image img {
+main .section:not(.hot-deals, .top-destinations) .cards-card-image img {
   aspect-ratio: 1.6 / 1;
   object-fit: cover;
 }
 
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-body {
+main .section:not(.hot-deals, .top-destinations) .cards-card-body {
   margin: 0;
   padding: 18px 20px 22px;
   background: #ffffff;
 }
 
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-eyebrow {
+main .section:not(.hot-deals, .top-destinations) .cards-card-eyebrow {
   display: inline-flex;
   margin: 0 0 12px;
   border-radius: 999px;
@@ -84,8 +84,8 @@ main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-eyebro
   letter-spacing: 0.06em;
 }
 
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-body h3,
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-title {
+main .section:not(.hot-deals, .top-destinations) .cards-card-body h3,
+main .section:not(.hot-deals, .top-destinations) .cards-card-title {
   margin: 0 0 10px;
   color: #1a103c;
   font-size: var(--heading-font-size-s, 20px);
@@ -95,20 +95,20 @@ main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-title 
   text-transform: uppercase;
 }
 
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-description,
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-description p {
+main .section:not(.hot-deals, .top-destinations) .cards-card-description,
+main .section:not(.hot-deals, .top-destinations) .cards-card-description p {
   color: #5b5470;
   font-size: var(--body-font-size-s, 14px);
   line-height: 1.55;
 }
 
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards-card-body a.cards-card-link {
+main .section:not(.hot-deals, .top-destinations) .cards-card-body a.cards-card-link {
   color: #6c2bd9;
   font-weight: 700;
 }
 
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul > li:hover,
-main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul > li:focus-within {
+main .section:not(.hot-deals, .top-destinations) .cards > ul > li:hover,
+main .section:not(.hot-deals, .top-destinations) .cards > ul > li:focus-within {
   box-shadow: 0 16px 36px rgb(26 16 60 / 16%);
   transform: translateY(-3px);
 }
@@ -380,48 +380,15 @@ main .section.top-destinations .cards > ul > li:not(:first-child) .cards-card-bo
 }
 
 /* =========================================================
-   WHY TRAVEL WITH US — 4-Card Row
-   ========================================================= */
-main .section.why-travel .cards > ul {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-main .section.why-travel .cards > ul > li {
-  border: 0;
-  border-radius: 14px;
-  padding: 24px 20px;
-  background: rgb(255 255 255 / 95%);
-  box-shadow: 0 12px 30px rgb(26 16 60 / 12%);
-}
-
-main .section.why-travel .cards-card-body {
-  margin: 0;
-}
-
-main .section.why-travel .cards-card-body h3,
-main .section.why-travel .cards-card-title {
-  color: #1a103c;
-  margin: 0 0 6px;
-}
-
-main .section.why-travel .cards-card-body p,
-main .section.why-travel .cards-card-description {
-  color: #5b5470;
-  margin: 0;
-}
-
-/* =========================================================
    RESPONSIVE BREAKPOINTS
    ========================================================= */
 @media (width <= 900px) {
-  main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul {
+  main .section:not(.hot-deals, .top-destinations) .cards > ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   main .section.hot-deals .cards > ul,
-  main .section.top-destinations .cards > ul,
-  main .section.why-travel .cards > ul {
+  main .section.top-destinations .cards > ul {
     grid-template-columns: 1fr;
   }
 
@@ -456,13 +423,34 @@ main .section.why-travel .cards-card-description {
 }
 
 @media (width <= 600px) {
-  main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul {
+  main .section:not(.hot-deals, .top-destinations) .cards > ul {
     grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  main .section:not(.hot-deals, .top-destinations, .why-travel) .cards > ul > li {
+  main .section:not(.hot-deals, .top-destinations) .cards > ul > li {
     transition: none;
   }
+}
+.cards > ul > li {
+  position: relative;
+}
+
+.cards > ul > li:has(a) {
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.cards > ul > li:has(a):hover,
+.cards > ul > li:has(a):focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(26, 16, 60, 0.2);
+}
+
+.cards > ul > li a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
 }

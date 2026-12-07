@@ -22,12 +22,10 @@ preview, and publish CMS content.
 | --- | --- | --- |
 | Header | Header and nav fragment | Brand, navigation links, utility action |
 | Main, first section | Hero | Destination image and rich-text content |
-| Main | Trip bar | Static quick-trip visual |
-| Main | Columns | Destination story with landscape image and copy |
+| Main | Highlight | Explore-by-region editorial callout |
+| Main | Featured spotlight columns | Destination story with landscape image and copy |
 | Main | Hot deals | Static package cards |
 | Main | Top destinations | Destination cards |
-| Main | Why travel | Editorial benefits and supporting cards |
-| Main | Newsletter banner | Static editorial callout |
 | Footer | Footer fragment | Brand statement, grouped links, legal and copyright |
 
 ## Authorable fields
@@ -38,8 +36,8 @@ preview, and publish CMS content.
   description, and destination link label/URL.
 - **Columns:** image and story content are editable as standard EDS column
   content; image position is controlled by its authored column order.
-- **Section styles:** trip bar, hot deals, top destinations, why travel, and
-  newsletter banner are selectable in the Section model and activate their
+- **Section styles:** highlight, featured spotlight, hot deals, and top
+  destinations are selectable in the Section model and activate their
   corresponding CSS layouts.
 - **Header/navigation and footer:** authored in their EDS content fragments
   using the standard text, title, image, and link/button components. Use
@@ -55,8 +53,8 @@ The aggregate component definitions, models, and filters are generated from
 - The `/destinations` page and its header/footer fragment content are CMS
   content, not local HTML. Universal Editor persistence and publish validation
   require access to the configured AEM environment.
-- Keep the trip bar and newsletter callout static; do not connect them to
-  search, forms, APIs, personalization, or commerce for this capstone.
+- Keep page content static; do not connect it to search, forms, APIs,
+  personalization, or commerce for this capstone.
 - `npm run build:json` — passed.
 - `npm run lint:css` — passed.
 - `npx eslint blocks/hero/hero.js blocks/cards/cards.js blocks/header/header.js blocks/hero/_hero.json blocks/cards/_cards.json component-models.json component-definition.json component-filters.json` — passed.
