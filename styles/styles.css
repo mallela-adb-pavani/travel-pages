@@ -401,3 +401,108 @@ main .section.featured-spotlight .columns a:any-link:hover {
   background-color: #6c2bd9;
   transform: translateY(-1px);
 }
+/* Shared centered editorial column for Permits & Logistics and Regional Editors */
+main .section.dark-editorial > .default-content-wrapper,
+main .section.editorial-light > .default-content-wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Dark Editorial Section (Permits & Logistics) */
+main .section.dark-editorial {
+  background-color: #1a103c;
+  color: #ffffff;
+  padding: 64px 24px;
+}
+
+main .section.dark-editorial h2 {
+  color: #ffffff;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 20px;
+}
+
+main .section.dark-editorial p {
+  color: rgba(255, 255, 255, 0.88);
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+main .section.dark-editorial p:last-child {
+  margin-bottom: 0;
+}
+
+/* Light Editorial Section (Regional Editors) */
+main .section.editorial-light {
+  background-color: #f5f2ff;
+  padding: 64px 24px;
+}
+
+main .section.editorial-light h2 {
+  color: #1a103c;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 20px;
+}
+
+main .section.editorial-light p:not(.button-container) {
+  color: #3b3355;
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+/* Place the two Regional Editors buttons side-by-side, left-aligned with the text */
+main .section.editorial-light .default-content-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+}
+
+main .section.editorial-light .default-content-wrapper > h2,
+main .section.editorial-light .default-content-wrapper > p:not(.button-container) {
+  flex-basis: 100%;
+}
+
+main .section.editorial-light .button-container {
+  margin: 8px 0 0;
+}
+
+/* Primary filled pill button (MEET OUR EDITORS) */
+main .section.editorial-light .button-container:first-of-type a.button:any-link {
+  background-color: #6c2bd9;
+  color: #ffffff;
+  border: 1.5px solid #6c2bd9;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Secondary outlined pill button (BROWSE ALL ROUTES) */
+main .section.editorial-light .button-container:last-of-type a.button:any-link {
+  background-color: transparent;
+  color: #1a103c;
+  border: 1.5px solid #1a103c;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+main .section.editorial-light .button-container a.button:any-link:hover {
+  background-color: #1a103c;
+  border-color: #1a103c;
+  color: #ffffff;
+}
