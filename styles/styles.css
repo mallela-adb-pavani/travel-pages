@@ -507,3 +507,9 @@ main .section.editorial-light .default-content-wrapper > p.button-wrapper a.butt
   border-color: #1a103c;
   color: #ffffff;
 }
+
+main .section:has(> .default-content-wrapper > h2#regional-editors) > .default-content-wrapper > p.button-wrapper {
+  display: inline-block;
+  margin: 12px 12px 0 0;
+  vertical-align: top;
+}
