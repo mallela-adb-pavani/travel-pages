@@ -166,12 +166,12 @@
             "value": ""
           },
           {
-            "name": "Deal Cards",
-            "value": "deal"
+            "name": "Image Overlay Grid",
+            "value": "overlay"
           },
           {
-            "name": "Editorial Cards",
-            "value": "editorial"
+            "name": "Featured Grid",
+            "value": "featured"
           }
         ]
       }
@@ -252,8 +252,8 @@
             "value": ""
           },
           {
-            "name": "Spotlight Split",
-            "value": "spotlight"
+            "name": "Image + Text Split",
+            "value": "image-text"
           }
         ]
       }

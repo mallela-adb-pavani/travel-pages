@@ -44,8 +44,8 @@
               "value": ""
             },
             {
-              "name": "Spotlight Split",
-              "value": "spotlight"
+              "name": "Image + Text Split",
+              "value": "image-text"
             }
           ]
         }

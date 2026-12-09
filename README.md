@@ -23,20 +23,20 @@ preview, and publish CMS content.
 | Header | Header and nav fragment | Brand, navigation links, utility action |
 | Main, first section | Hero | Destination image and rich-text content |
 | Main | Accent surface | Explore-by-region editorial callout |
-| Main | Columns (`Spotlight Split`) | Destination story with landscape image and copy |
-| Main | Cards (`Deal Cards`) | Static package cards |
-| Main | Cards (`Editorial Cards`) | Destination cards |
+| Main | Columns (`Image + Text Split`) | Destination story with landscape image and copy |
+| Main | Cards (`Image Overlay Grid`) | Static package cards |
+| Main | Cards (`Featured Grid`) | Destination cards |
 | Footer | Footer fragment | Brand statement, grouped links, legal and copyright |
 
 ## Authorable fields
 
 - **Hero:** default image, alt text, and rich-text fields, with eyebrow,
   description, and two optional button links.
-- **Cards:** `Default Grid`, `Deal Cards`, or `Editorial Cards` block layout;
+- **Cards:** `Default Grid`, `Image Overlay Grid`, or `Featured Grid` block layout;
   image, alternative text, category/region, destination title, description,
   and destination link label/URL.
 - **Columns:** image and story content are editable as standard EDS column
-  content; `Default Columns` and `Spotlight Split` control its presentation.
+  content; `Default Columns` and `Image + Text Split` control its presentation.
 - **Section styles:** `Default`, `Soft Surface`, `Accent Surface`, and `Dark
   Surface` control reusable section background and spacing themes.
 - **Header/navigation and footer:** authored in their EDS content fragments
@@ -47,9 +47,11 @@ The aggregate component definitions, models, and filters are generated from
 `models/` and each block's `_*.json` partials with `npm run build:json`.
 
 When deploying the new models, reselect the section surface and Cards/Columns
-layout fields in Universal Editor for existing content. Previous section
-classes such as `highlight`, `hot-deals`, `top-destinations`, and
-`featured-spotlight` are not automatically migrated.
+layout fields in Universal Editor for existing content. Existing content is
+not automatically migrated; CSS compatibility aliases preserve the appearance
+of legacy classes (`highlight`, `hot-deals`, `top-destinations`, and
+`featured-spotlight`, plus old block classes such as `deal`, `editorial`, and
+`spotlight`) until authors select the new reusable variants.
 
 ## Known limitations and QA
 
