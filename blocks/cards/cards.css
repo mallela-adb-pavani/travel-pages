@@ -35,14 +35,14 @@
 }
 
 /* =========================================================
-   DEFAULT CARDS (Sections without hot-deals or top-destinations)
+   DEFAULT GRID
    ========================================================= */
-main .section:not(.hot-deals, .top-destinations) .cards > ul {
+.cards:not(.deal, .editorial) > ul {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
-main .section:not(.hot-deals, .top-destinations) .cards > ul > li {
+.cards:not(.deal, .editorial) > ul > li {
   overflow: hidden;
   border: 0;
   border-radius: 14px;
@@ -51,29 +51,29 @@ main .section:not(.hot-deals, .top-destinations) .cards > ul > li {
   transition: box-shadow 160ms ease, transform 160ms ease;
 }
 
-main .section:not(.hot-deals, .top-destinations) .cards-card-image {
+.cards:not(.deal, .editorial) .cards-card-image {
   overflow: hidden;
   line-height: 0;
 }
 
-main .section:not(.hot-deals, .top-destinations) .cards-card-image picture,
-main .section:not(.hot-deals, .top-destinations) .cards-card-image img {
+.cards:not(.deal, .editorial) .cards-card-image picture,
+.cards:not(.deal, .editorial) .cards-card-image img {
   display: block;
   width: 100%;
 }
 
-main .section:not(.hot-deals, .top-destinations) .cards-card-image img {
+.cards:not(.deal, .editorial) .cards-card-image img {
   aspect-ratio: 1.6 / 1;
   object-fit: cover;
 }
 
-main .section:not(.hot-deals, .top-destinations) .cards-card-body {
+.cards:not(.deal, .editorial) .cards-card-body {
   margin: 0;
   padding: 18px 20px 22px;
   background: #ffffff;
 }
 
-main .section:not(.hot-deals, .top-destinations) .cards-card-eyebrow {
+.cards:not(.deal, .editorial) .cards-card-eyebrow {
   display: inline-flex;
   margin: 0 0 12px;
   border-radius: 999px;
@@ -84,8 +84,8 @@ main .section:not(.hot-deals, .top-destinations) .cards-card-eyebrow {
   letter-spacing: 0.06em;
 }
 
-main .section:not(.hot-deals, .top-destinations) .cards-card-body h3,
-main .section:not(.hot-deals, .top-destinations) .cards-card-title {
+.cards:not(.deal, .editorial) .cards-card-body h3,
+.cards:not(.deal, .editorial) .cards-card-title {
   margin: 0 0 10px;
   color: #1a103c;
   font-size: var(--heading-font-size-s, 20px);
@@ -95,33 +95,31 @@ main .section:not(.hot-deals, .top-destinations) .cards-card-title {
   text-transform: uppercase;
 }
 
-main .section:not(.hot-deals, .top-destinations) .cards-card-description,
-main .section:not(.hot-deals, .top-destinations) .cards-card-description p {
+.cards:not(.deal, .editorial) .cards-card-description,
+.cards:not(.deal, .editorial) .cards-card-description p {
   color: #5b5470;
   font-size: var(--body-font-size-s, 14px);
   line-height: 1.55;
 }
 
-main .section:not(.hot-deals, .top-destinations) .cards-card-body a.cards-card-link {
+.cards:not(.deal, .editorial) .cards-card-body a.cards-card-link {
   color: #6c2bd9;
   font-weight: 700;
 }
 
-main .section:not(.hot-deals, .top-destinations) .cards > ul > li:hover,
-main .section:not(.hot-deals, .top-destinations) .cards > ul > li:focus-within {
+.cards:not(.deal, .editorial) > ul > li:hover,
+.cards:not(.deal, .editorial) > ul > li:focus-within {
   box-shadow: 0 16px 36px rgb(26 16 60 / 16%);
   transform: translateY(-3px);
 }
 
-/* =========================================================
-   HOT DEALS — 4-Card Overlay Row
-   ========================================================= */
-main .section.hot-deals .cards > ul {
+/* Legacy section classes keep their card treatments until block variants are selected. */
+:is(.cards.deal, .section.hot-deals .cards) > ul {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
-main .section.hot-deals .cards > ul > li {
+:is(.cards.deal, .section.hot-deals .cards) > ul > li {
   position: relative;
   min-height: 280px;
   aspect-ratio: 0.9 / 1;
@@ -134,7 +132,7 @@ main .section.hot-deals .cards > ul > li {
 }
 
 /* Wishlist heart icon top-right */
-main .section.hot-deals .cards > ul > li::before {
+:is(.cards.deal, .section.hot-deals .cards) > ul > li::before {
   position: absolute;
   z-index: 3;
   top: 14px;
@@ -153,8 +151,8 @@ main .section.hot-deals .cards > ul > li::before {
 }
 
 /* Dark bottom gradient scrim */
-main .section.hot-deals .cards > ul > li::after,
-main .section.top-destinations .cards > ul > li::after {
+:is(.cards.deal, .section.hot-deals .cards) > ul > li::after,
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li::after {
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -168,30 +166,30 @@ main .section.top-destinations .cards > ul > li::after {
   pointer-events: none;
 }
 
-main .section.hot-deals .cards-card-image,
-main .section.top-destinations .cards-card-image {
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-image,
+:is(.cards.editorial, .section.top-destinations .cards) .cards-card-image {
   position: absolute;
   inset: 0;
   height: 100%;
   line-height: 0;
 }
 
-main .section.hot-deals .cards-card-image picture,
-main .section.top-destinations .cards-card-image picture,
-main .section.hot-deals .cards-card-image img,
-main .section.top-destinations .cards-card-image img {
+:is(.cards.deal, .section.hot-deals .cards) > ul > li img,
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li img {
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-image picture,
+:is(.cards.editorial, .section.top-destinations .cards) .cards-card-image picture,
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-image img,
+:is(.cards.editorial, .section.top-destinations .cards) .cards-card-image img {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-main .section.hot-deals .cards > ul > li img,
-main .section.top-destinations .cards > ul > li img {
-  aspect-ratio: auto;
-  object-fit: cover;
-}
-
-main .section.hot-deals .cards-card-body {
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body {
   position: relative;
   z-index: 2;
   inset: 0;
@@ -202,11 +200,12 @@ main .section.hot-deals .cards-card-body {
   box-sizing: border-box;
   margin: 0;
   padding: 18px;
+  background: transparent;
   color: #ffffff;
 }
 
 /* Discount pill badge top-left */
-main .section.hot-deals .cards-card-body .cards-card-eyebrow {
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body .cards-card-eyebrow {
   position: absolute;
   top: 14px;
   left: 14px;
@@ -220,32 +219,32 @@ main .section.hot-deals .cards-card-body .cards-card-eyebrow {
   letter-spacing: 0.02em;
 }
 
-main .section.hot-deals .cards-card-body h3,
-main .section.hot-deals .cards-card-title,
-main .section.hot-deals .cards-card-body p {
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body h3,
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-title,
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body p {
   color: #ffffff;
 }
 
-main .section.hot-deals .cards-card-body h3,
-main .section.hot-deals .cards-card-title {
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body h3,
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-title {
   margin: 0 0 6px;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.25;
 }
 
-main .section.hot-deals .cards-card-body .cards-card-description,
-main .section.hot-deals .cards-card-body .cards-card-description p {
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body .cards-card-description,
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body .cards-card-description p {
   margin: 0 0 12px;
   color: rgb(255 255 255 / 90%);
   font-size: 12.5px;
   line-height: 1.45;
 }
 
-main .section.hot-deals .cards-card-body a.button,
-main .section.hot-deals .cards-card-body button.button,
-main .section.hot-deals .cards-card-body a.cards-card-link,
-main .section.hot-deals .cards-card-body .button-container a {
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body a.button,
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body button.button,
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body a.cards-card-link,
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body .button-container a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -262,22 +261,20 @@ main .section.hot-deals .cards-card-body .button-container a {
   margin: 0;
 }
 
-main .section.hot-deals .cards-card-body a.cards-card-link:hover,
-main .section.hot-deals .cards-card-body a.cards-card-link:focus-visible,
-main .section.hot-deals .cards-card-body .button-container a:hover {
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body a.cards-card-link:hover,
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body a.cards-card-link:focus-visible,
+:is(.cards.deal, .section.hot-deals .cards) .cards-card-body .button-container a:hover {
   background: #f3edff;
   color: #4c1d95;
 }
 
-/* =========================================================
-   TOP DESTINATION — 7-Card Asymmetrical Grid
-   ========================================================= */
-main .section.top-destinations > div > .button-container {
+/* Editorial card grid with a featured first card */
+main .section:has(:is(.cards.editorial, .section.top-destinations .cards)) > .default-content-wrapper > p.button-wrapper {
   text-align: center;
   margin-top: 24px;
 }
 
-main .section.top-destinations > div > .button-container a.button {
+main .section:has(:is(.cards.editorial, .section.top-destinations .cards)) > .default-content-wrapper > p.button-wrapper a.button {
   border: 0;
   border-radius: 999px;
   background: #6c2bd9;
@@ -286,13 +283,13 @@ main .section.top-destinations > div > .button-container a.button {
   font-weight: 700;
 }
 
-main .section.top-destinations .cards > ul {
+:is(.cards.editorial, .section.top-destinations .cards) > ul {
   grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, 230px);
   gap: 20px;
 }
 
-main .section.top-destinations .cards > ul > li {
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li {
   position: relative;
   min-width: 0;
   overflow: hidden;
@@ -304,11 +301,11 @@ main .section.top-destinations .cards > ul > li {
 }
 
 /* Tall left featured card spanning 2 rows */
-main .section.top-destinations .cards > ul > li:first-child {
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li:first-child {
   grid-row: 1 / span 2;
 }
 
-main .section.top-destinations .cards-card-body {
+:is(.cards.editorial, .section.top-destinations .cards) .cards-card-body {
   position: relative;
   z-index: 2;
   inset: 0;
@@ -319,10 +316,11 @@ main .section.top-destinations .cards-card-body {
   box-sizing: border-box;
   margin: 0;
   padding: 20px;
+  background: transparent;
   color: #ffffff;
 }
 
-main .section.top-destinations .cards-card-body .cards-card-eyebrow {
+:is(.cards.editorial, .section.top-destinations .cards) .cards-card-body .cards-card-eyebrow {
   background: transparent;
   padding: 0;
   margin: 0 0 2px;
@@ -332,36 +330,36 @@ main .section.top-destinations .cards-card-body .cards-card-eyebrow {
   letter-spacing: 0.08em;
 }
 
-main .section.top-destinations .cards-card-body h3,
-main .section.top-destinations .cards-card-title,
-main .section.top-destinations .cards-card-body p {
+:is(.cards.editorial, .section.top-destinations .cards) .cards-card-body h3,
+:is(.cards.editorial, .section.top-destinations .cards) .cards-card-title,
+:is(.cards.editorial, .section.top-destinations .cards) .cards-card-body p {
   color: #ffffff;
   margin: 0;
 }
 
-main .section.top-destinations .cards-card-body h3,
-main .section.top-destinations .cards-card-title {
+:is(.cards.editorial, .section.top-destinations .cards) .cards-card-body h3,
+:is(.cards.editorial, .section.top-destinations .cards) .cards-card-title {
   font-size: 19px;
   font-weight: 600;
 }
 
-main .section.top-destinations .cards > ul > li:first-child .cards-card-body {
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li:first-child .cards-card-body {
   align-items: center;
   text-align: center;
   padding: 28px 22px;
 }
 
-main .section.top-destinations .cards > ul > li:first-child .cards-card-description,
-main .section.top-destinations .cards > ul > li:first-child .cards-card-description p {
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li:first-child .cards-card-description,
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li:first-child .cards-card-description p {
   margin: 10px 0 14px;
   font-size: 12.5px;
   line-height: 1.5;
   color: rgb(255 255 255 / 90%);
 }
 
-main .section.top-destinations .cards > ul > li:first-child .cards-card-body a.button,
-main .section.top-destinations .cards > ul > li:first-child .cards-card-body a.cards-card-link,
-main .section.top-destinations .cards > ul > li:first-child .cards-card-body .button-container a {
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li:first-child .cards-card-body a.button,
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li:first-child .cards-card-body a.cards-card-link,
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li:first-child .cards-card-body .button-container a {
   display: inline-block;
   border: 1.5px solid #ffffff;
   border-radius: 999px;
@@ -373,9 +371,9 @@ main .section.top-destinations .cards > ul > li:first-child .cards-card-body .bu
   text-decoration: none;
 }
 
-main .section.top-destinations .cards > ul > li:not(:first-child) .cards-card-body .cards-card-description,
-main .section.top-destinations .cards > ul > li:not(:first-child) .cards-card-body .button-container,
-main .section.top-destinations .cards > ul > li:not(:first-child) .cards-card-body a.cards-card-link {
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li:not(:first-child) .cards-card-body .cards-card-description,
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li:not(:first-child) .cards-card-body .button-container,
+:is(.cards.editorial, .section.top-destinations .cards) > ul > li:not(:first-child) .cards-card-body a.cards-card-link {
   display: none;
 }
 
@@ -383,53 +381,53 @@ main .section.top-destinations .cards > ul > li:not(:first-child) .cards-card-bo
    RESPONSIVE BREAKPOINTS
    ========================================================= */
 @media (width <= 900px) {
-  main .section:not(.hot-deals, .top-destinations) .cards > ul {
+  .cards:not(.deal, .editorial) > ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  main .section.hot-deals .cards > ul,
-  main .section.top-destinations .cards > ul {
+  :is(.cards.deal, .section.hot-deals .cards) > ul,
+  :is(.cards.editorial, .section.top-destinations .cards) > ul {
     grid-template-columns: 1fr;
   }
 
-  main .section.top-destinations .cards > ul {
+  :is(.cards.editorial, .section.top-destinations .cards) > ul {
     grid-template-rows: auto;
   }
 
-  main .section.hot-deals .cards > ul > li {
+  :is(.cards.deal, .section.hot-deals .cards) > ul > li {
     min-height: 280px;
     aspect-ratio: auto;
   }
 
-  main .section.top-destinations .cards > ul > li {
+  :is(.cards.editorial, .section.top-destinations .cards) > ul > li {
     min-height: 220px;
   }
 
-  main .section.top-destinations .cards > ul > li:first-child {
+  :is(.cards.editorial, .section.top-destinations .cards) > ul > li:first-child {
     grid-row: auto;
     min-height: 360px;
   }
 }
 
 @media (width > 900px) and (width < 1200px) {
-  main .section.hot-deals .cards > ul {
+  :is(.cards.deal, .section.hot-deals .cards) > ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  main .section.hot-deals .cards > ul > li {
+  :is(.cards.deal, .section.hot-deals .cards) > ul > li {
     min-height: 300px;
     aspect-ratio: auto;
   }
 }
 
 @media (width <= 600px) {
-  main .section:not(.hot-deals, .top-destinations) .cards > ul {
+  .cards:not(.deal, .editorial) > ul {
     grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  main .section:not(.hot-deals, .top-destinations) .cards > ul > li {
+  .cards:not(.deal, .editorial) > ul > li {
     transition: none;
   }
 }

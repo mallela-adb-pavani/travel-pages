@@ -26,25 +26,25 @@
           "description": "The label shown for this section in the Content Tree"
         },
         {
-          "component": "multiselect",
+          "component": "select",
           "name": "style",
           "label": "Style",
           "options": [
             {
-              "name": "Highlight",
-              "value": "highlight"
+              "name": "Default",
+              "value": ""
             },
             {
-              "name": "Hot Deals",
-              "value": "hot-deals"
+              "name": "Soft Surface",
+              "value": "soft"
             },
             {
-              "name": "Top Destinations",
-              "value": "top-destinations"
+              "name": "Accent Surface",
+              "value": "accent"
             },
             {
-              "name": "Featured Spotlight",
-              "value": "featured-spotlight"
+              "name": "Dark Surface",
+              "value": "dark"
             }
           ]
         }

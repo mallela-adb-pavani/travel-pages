@@ -129,25 +129,49 @@
         "description": "The label shown for this section in the Content Tree"
       },
       {
-        "component": "multiselect",
+        "component": "select",
         "name": "style",
         "label": "Style",
         "options": [
           {
-            "name": "Highlight",
-            "value": "highlight"
+            "name": "Default",
+            "value": ""
           },
           {
-            "name": "Hot Deals",
-            "value": "hot-deals"
+            "name": "Soft Surface",
+            "value": "soft"
           },
           {
-            "name": "Top Destinations",
-            "value": "top-destinations"
+            "name": "Accent Surface",
+            "value": "accent"
           },
           {
-            "name": "Featured Spotlight",
-            "value": "featured-spotlight"
+            "name": "Dark Surface",
+            "value": "dark"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cards",
+    "fields": [
+      {
+        "component": "select",
+        "name": "classes_variant",
+        "label": "Card layout",
+        "options": [
+          {
+            "name": "Default Grid",
+            "value": ""
+          },
+          {
+            "name": "Deal Cards",
+            "value": "deal"
+          },
+          {
+            "name": "Editorial Cards",
+            "value": "editorial"
           }
         ]
       }
@@ -217,6 +241,21 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      },
+      {
+        "component": "select",
+        "name": "classes_variant",
+        "label": "Column layout",
+        "options": [
+          {
+            "name": "Default Columns",
+            "value": ""
+          },
+          {
+            "name": "Spotlight Split",
+            "value": "spotlight"
+          }
+        ]
       }
     ]
   },

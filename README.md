@@ -22,29 +22,34 @@ preview, and publish CMS content.
 | --- | --- | --- |
 | Header | Header and nav fragment | Brand, navigation links, utility action |
 | Main, first section | Hero | Destination image and rich-text content |
-| Main | Highlight | Explore-by-region editorial callout |
-| Main | Featured spotlight columns | Destination story with landscape image and copy |
-| Main | Hot deals | Static package cards |
-| Main | Top destinations | Destination cards |
+| Main | Accent surface | Explore-by-region editorial callout |
+| Main | Columns (`Spotlight Split`) | Destination story with landscape image and copy |
+| Main | Cards (`Deal Cards`) | Static package cards |
+| Main | Cards (`Editorial Cards`) | Destination cards |
 | Footer | Footer fragment | Brand statement, grouped links, legal and copyright |
 
 ## Authorable fields
 
 - **Hero:** default image, alt text, and rich-text fields, with eyebrow,
   description, and two optional button links.
-- **Cards:** image, alternative text, category/region, destination title,
-  description, and destination link label/URL.
+- **Cards:** `Default Grid`, `Deal Cards`, or `Editorial Cards` block layout;
+  image, alternative text, category/region, destination title, description,
+  and destination link label/URL.
 - **Columns:** image and story content are editable as standard EDS column
-  content; image position is controlled by its authored column order.
-- **Section styles:** highlight, featured spotlight, hot deals, and top
-  destinations are selectable in the Section model and activate their
-  corresponding CSS layouts.
+  content; `Default Columns` and `Spotlight Split` control its presentation.
+- **Section styles:** `Default`, `Soft Surface`, `Accent Surface`, and `Dark
+  Surface` control reusable section background and spacing themes.
 - **Header/navigation and footer:** authored in their EDS content fragments
   using the standard text, title, image, and link/button components. Use
   in-page hash targets for navigation links when applicable.
 
 The aggregate component definitions, models, and filters are generated from
 `models/` and each block's `_*.json` partials with `npm run build:json`.
+
+When deploying the new models, reselect the section surface and Cards/Columns
+layout fields in Universal Editor for existing content. Previous section
+classes such as `highlight`, `hot-deals`, `top-destinations`, and
+`featured-spotlight` are not automatically migrated.
 
 ## Known limitations and QA
 

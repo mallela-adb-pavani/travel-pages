@@ -324,13 +324,6 @@ main > .section:first-of-type {
 }
 
 /* section metadata */
-main .section.light,
-main .section.highlight {
-  background-color: var(--light-color);
-  margin: 0;
-  padding: 40px 0;
-}
-
 main > .section > div > h2 {
   color: var(--primary-ink);
   text-align: center;
@@ -342,174 +335,108 @@ main > .section > div > h2 + p {
   text-align: center;
 }
 
-/* Full-bleed Explore By Region banner using existing "Highlight" style */
-main .section.highlight {
-  background: linear-gradient(135deg, #6c2bd9 0%, #4c1d95 100%);
-  color: #ffffff;
-  padding: 56px 24px;
+main .section.soft {
   margin: 0;
+  padding: 64px 24px;
+  background-color: var(--light-color);
+  color: var(--text-color);
+}
+
+main .section.soft > .default-content-wrapper,
+main .section.dark > .default-content-wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+main .section.soft > .default-content-wrapper > p.button-wrapper {
+  display: inline-block;
+  margin: 12px 12px 0 0;
+  vertical-align: top;
+}
+
+/* Keep the former Highlight style working for existing authored sections. */
+main .section.accent,
+main .section.highlight {
+  margin: 0;
+  padding: 56px 24px;
+  background: linear-gradient(135deg, #6c2bd9 0%, #4c1d95 100%);
+  color: var(--background-color);
   text-align: center;
 }
 
+main .section.accent > .default-content-wrapper,
 main .section.highlight > .default-content-wrapper {
   max-width: 860px;
   margin: 0 auto;
 }
 
+main .section.accent h2,
 main .section.highlight h2 {
   margin: 0 0 14px;
-  color: #ffffff;
+  color: var(--background-color);
   font-size: clamp(24px, 3vw, 32px);
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
+main .section.accent p,
 main .section.highlight p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgb(255 255 255 / 92%);
   font-size: 15px;
   line-height: 1.65;
 }
 
-/* Pill CTA inside featured-spotlight Columns block */
-main .section.featured-spotlight .columns > div > div:last-child p:last-child,
-main .section.featured-spotlight .columns > div > div:last-child .button-container {
-  align-self: flex-end;
-  margin-top: 8px;
-}
-
-main .section.featured-spotlight .columns a:any-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #1a103c;
-  color: #ffffff;
-  border: 0;
-  border-radius: 999px;
-  padding: 12px 26px;
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  box-shadow: 0 8px 20px rgba(26, 16, 60, 0.18);
-  transition: background-color 160ms ease, transform 160ms ease;
-}
-
-main .section.featured-spotlight .columns a:any-link:hover {
-  background-color: #6c2bd9;
-  transform: translateY(-1px);
-}
-/* Shared centered editorial column for Permits & Logistics and Regional Editors */
-main .section.dark-editorial > .default-content-wrapper,
-main .section.editorial-light > .default-content-wrapper {
-  max-width: 760px;
-  margin: 0 auto;
-}
-
-/* Dark Editorial Section (Permits & Logistics) */
-main .section.dark-editorial {
-  background-color: #1a103c;
-  color: #ffffff;
+main .section.dark {
+  margin: 0;
   padding: 64px 24px;
+  background-color: var(--text-color);
+  color: var(--background-color);
 }
 
-main .section.dark-editorial h2 {
-  color: #ffffff;
+main .section.dark h2 {
+  color: var(--background-color);
   text-align: left;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin: 0 0 20px;
 }
 
-main .section.dark-editorial p {
-  color: rgba(255, 255, 255, 0.88);
+main .section.dark p {
+  color: rgb(255 255 255 / 88%);
   text-align: left;
-  font-size: 14.5px;
+  font-size: var(--body-font-size-xs);
   line-height: 1.7;
-  margin: 0 0 18px;
-}
-
-main .section.dark-editorial p:last-child {
-  margin-bottom: 0;
-}
-
-/* Light Editorial Section (Regional Editors) */
-main .section.editorial-light {
-  background-color: #f5f2ff;
-  padding: 64px 24px;
-}
-
-main .section.editorial-light h2 {
-  color: #1a103c;
-  text-align: left;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin: 0 0 20px;
-}
-
-main .section.editorial-light p:not(.button-wrapper) {
-  color: #3b3355;
-  text-align: left;
-  font-size: 14.5px;
-  line-height: 1.7;
-  margin: 0 0 18px;
-}
-
-/* Place the two Regional Editors buttons side-by-side, left-aligned with the text */
-main .section.editorial-light .default-content-wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 12px;
-}
-
-main .section.editorial-light .default-content-wrapper > h2,
-main .section.editorial-light .default-content-wrapper > p:not(.button-wrapper) {
-  flex-basis: 100%;
-}
-
-main .section.editorial-light .default-content-wrapper > p.button-wrapper {
-  flex: 0 1 auto;
-  margin: 8px 0 0;
-}
-
-/* Primary filled pill button (MEET OUR EDITORS) */
-main .section.editorial-light .default-content-wrapper > p.button-wrapper:nth-last-child(2) a.button:any-link {
-  background-color: #6c2bd9;
-  color: #ffffff;
-  border: 1.5px solid #6c2bd9;
-  border-radius: 999px;
-  padding: 10px 22px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-/* Secondary outlined pill button (BROWSE ALL ROUTES) */
-main .section.editorial-light .default-content-wrapper > p.button-wrapper:last-child a.button:any-link {
-  background-color: transparent;
-  color: #1a103c;
-  border: 1.5px solid #1a103c;
-  border-radius: 999px;
-  padding: 10px 22px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-main .section.editorial-light .default-content-wrapper > p.button-wrapper a.button:any-link:hover {
-  background-color: #1a103c;
-  border-color: #1a103c;
-  color: #ffffff;
 }
 
 main .section:has(> .default-content-wrapper > h2#regional-editors) > .default-content-wrapper > p.button-wrapper {
   display: inline-block;
   margin: 12px 12px 0 0;
   vertical-align: top;
+}
+
+main .section:has(> .default-content-wrapper > h2#regional-editors) > .default-content-wrapper > p.button-wrapper a.button:any-link {
+  border-radius: 999px;
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+main .section:has(> .default-content-wrapper > h2#regional-editors) > .default-content-wrapper > p.button-wrapper:nth-last-child(2) a.button:any-link {
+  border-color: var(--primary-purple);
+  background-color: var(--primary-purple);
+  color: var(--background-color);
+}
+
+main .section:has(> .default-content-wrapper > h2#regional-editors) > .default-content-wrapper > p.button-wrapper:last-child a.button:any-link {
+  border-color: var(--primary-ink);
+  background-color: transparent;
+  color: var(--primary-ink);
+}
+
+main .section:has(> .default-content-wrapper > h2#regional-editors) > .default-content-wrapper > p.button-wrapper:last-child a.button:any-link:hover,
+main .section:has(> .default-content-wrapper > h2#regional-editors) > .default-content-wrapper > p.button-wrapper:last-child a.button:any-link:focus-visible {
+  border-color: var(--primary-ink);
+  background-color: var(--primary-ink);
+  color: var(--background-color);
 }

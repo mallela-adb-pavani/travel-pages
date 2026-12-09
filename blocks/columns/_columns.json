@@ -33,6 +33,21 @@
           "name": "rows",
           "value": "",
           "label": "Rows"
+        },
+        {
+          "component": "select",
+          "name": "classes_variant",
+          "label": "Column layout",
+          "options": [
+            {
+              "name": "Default Columns",
+              "value": ""
+            },
+            {
+              "name": "Spotlight Split",
+              "value": "spotlight"
+            }
+          ]
         }
       ]
     }
